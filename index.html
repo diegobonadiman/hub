@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ee96e4">
+<title>Diego Bonadiman</title>
+<meta name="description" content="Arquitetura e automação, textos e ilustrações de Diego Bonadiman em um só lugar.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Diego Bonadiman">
+<meta property="og:description" content="Arquitetura e automação, textos e ilustrações.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ee96e4;--yellow:#f7c843;--cream:#fcf4dd;--ink:#1b1b1b;--blue:#2a3893;--white:#fff;--mono:"Space Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Archivo",system-ui,sans-serif;color:var(--ink);background:var(--yellow);line-height:1.5}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:var(--white);padding:8px 14px;border-radius:8px;z-index:99;font:700 13px var(--mono)}
+.skip:focus{top:12px}
+.mono{font-family:var(--mono)}
+
+/* hero */
+.hero{--pad:clamp(20px,6vw,96px);position:relative;background-color:var(--pink);overflow:hidden;padding:0 var(--pad) 56px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='208' height='120' viewBox='0 0 208 120'%3E%3Cpath d='M0 0L208 120M0 120L208 0M.75 0V120M104 0V120' stroke='white' stroke-opacity='.6' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-size:208px 120px;background-position:var(--pad) 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;height:60px}
+.brand{font-weight:900;font-size:20px;letter-spacing:-.03em;text-decoration:none}
+.brand span{color:var(--blue)}
+.tagline{font:400 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.lang{display:flex;border:2px solid var(--ink);border-radius:999px;background:var(--cream);box-shadow:3px 3px 0 var(--ink);overflow:hidden}
+.lang button{font:700 13px var(--mono);border:0;background:none;padding:7px 14px;cursor:pointer;color:var(--ink)}
+.lang button[aria-pressed=true]{background:var(--blue);color:var(--white)}
+.hero-grid{position:relative}
+.frame{position:relative}
+.iso{margin:0;font-weight:900;font-stretch:112%;letter-spacing:-.045em;color:var(--white)}
+.w{position:absolute;display:block;white-space:nowrap;line-height:1;transform-origin:0 0}
+#w1{transform:skewY(30deg)}
+#w2{transform:skewY(-30deg);color:var(--blue)}
+.blk{position:absolute;margin:0;display:flex;align-items:center;padding:0 12px;transform-origin:0 0;box-sizing:border-box;overflow:hidden;
+  font:400 11px/1.4 var(--mono);color:var(--blue);border:1.5px solid var(--blue);background:rgba(252,244,221,.7)}
+.blk.f{transform:skewY(30deg);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.blk.r{transform:skewY(-30deg);background:rgba(247,200,67,.78)}
+.hero-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:20px;position:relative;z-index:1}
+.hero-bottom.side{position:absolute;right:0;bottom:0;margin:0;flex-wrap:nowrap}
+.explore{display:inline-flex;gap:10px;align-items:center;background:var(--cream);border:2px solid var(--ink);border-radius:999px;padding:9px 18px;box-shadow:3px 3px 0 var(--ink);text-decoration:none;font:700 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;transition:transform .15s,box-shadow .15s}
+.explore:hover{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.loc{font:400 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.wave{position:absolute;left:0;bottom:-1px;width:100%;height:48px;display:block}
+
+/* destinos */
+.destinations{padding:clamp(28px,5vw,64px) clamp(20px,6vw,96px) 56px}
+.inner{max-width:1100px;margin:0 auto}
+.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px;flex-wrap:wrap;margin-bottom:36px}
+.eyebrow{font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+h2{font-weight:900;font-stretch:108%;font-size:clamp(32px,5vw,58px);line-height:1;letter-spacing:-.035em}
+h2 .dot{color:var(--white)}
+.sec-copy{font:400 13px/1.6 var(--mono);max-width:310px}
+.cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:28px}
+.card{display:flex;flex-direction:column;height:100%;background:var(--cream);border:2px solid var(--ink);border-radius:18px;padding:14px 14px 22px;text-decoration:none;box-shadow:0 7px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.card:hover,.card:focus-visible{transform:translateY(4px);box-shadow:0 3px 0 var(--ink)}
+.vis{position:relative;height:230px;border-radius:12px;overflow:hidden;background:var(--pink);color:var(--ink)}
+.v2{background:var(--blue);color:var(--cream)}
+.v3{background:#f6c6ee}
+.num{position:absolute;left:14px;top:12px;font:700 11px var(--mono);letter-spacing:.08em;z-index:2}
+.arrow{position:absolute;right:12px;top:10px;width:32px;height:32px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:15px;z-index:2;background:var(--cream);color:var(--ink)}
+.art{position:absolute;left:22px;bottom:22px;font-weight:900;font-stretch:112%;font-size:clamp(28px,2.7vw,38px);line-height:1;letter-spacing:-.045em;transition:opacity .2s}
+.art span{display:block;white-space:nowrap;transform:skewY(-30deg);transform-origin:0 100%}
+.art span+span{margin-top:.12em}
+.pv{position:absolute;left:0;top:0;width:100%;height:auto;display:block;opacity:0;pointer-events:none;transition:opacity .2s}
+.pvl{position:absolute;left:12px;bottom:12px;z-index:2;font:700 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--cream);color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:3px 10px;opacity:0;transition:opacity .2s}
+.body{padding:16px 6px 0;display:flex;flex-direction:column;flex:1}
+.meta{display:flex;justify-content:space-between;font:700 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.card h3{font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-bottom:10px}
+.card .cp{font-size:15px;color:#4a4a4a;margin-bottom:16px}
+.link{margin-top:auto;font:700 12px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.hint{display:none;margin-top:30px;text-align:center;font:400 12px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+
+/* fecho */
+.end{position:relative;background:var(--pink);padding:48px clamp(20px,6vw,96px) 0}
+.wave2{position:absolute;left:0;top:-1px;width:100%;height:48px}
+.closing{display:flex;justify-content:space-between;align-items:center;gap:24px;max-width:1100px;margin:0 auto;padding:clamp(36px,6vw,80px) 0 40px}
+.closing p{font-weight:900;font-stretch:110%;font-size:clamp(30px,6vw,76px);line-height:.98;letter-spacing:-.045em;color:var(--white)}
+.closing p span{color:var(--blue)}
+.star{font-size:clamp(70px,12vw,150px);line-height:1;color:var(--blue)}
+.footer{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;max-width:1100px;margin:0 auto;padding:18px 0 32px;border-top:2px solid var(--ink);font:400 11px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.footer a{text-decoration:none;font-weight:700}
+
+@media (hover:hover) and (pointer:fine) and (min-width:900px){
+  .hint{display:block}
+  .card:hover .art,.card:focus-visible .art,.card:hover .num,.card:focus-visible .num{opacity:0}
+  .card:hover .pv,.card:focus-visible .pv{opacity:1;transform:translateY(var(--scroll,0px));transition:opacity .2s,transform var(--dur,6s) ease-in-out .35s}
+  .card:hover .pvl,.card:focus-visible .pvl{opacity:1}
+}
+@media (max-width:700px){.tagline{display:none}.blk{font-size:10px;padding:0 8px}.card{box-shadow:0 5px 0 var(--ink)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#caminhos" data-i18n="skip">Ir para os projetos</a>
+
+<header class="hero" id="hero">
+  <nav class="top" id="nav">
+    <a class="brand" href="#" aria-label="Diego Bonadiman">D<span>✳</span>B</a>
+    <div class="tagline" data-i18n="top"></div>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </nav>
+  <div class="hero-grid" id="hg">
+    <div class="frame" id="frame">
+      <h1 class="iso" id="iso" aria-label="Diego Bonadiman"><span class="w" id="w1" aria-hidden="true">DIEGO</span><span class="w" id="w2" aria-hidden="true">BONADIMAN</span></h1>
+      <p class="blk f" data-i18n="heroLabel"></p>
+      <p class="blk r" data-i18n="intro"></p>
+    </div>
+    <div class="hero-bottom" id="hb"><a class="explore" href="#caminhos"><span data-i18n="explore"></span><span aria-hidden="true">↘</span></a><span class="loc" data-i18n="loc"></span></div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 Q 90 -6 180 24 T 360 24 T 540 24 T 720 24 T 900 24 T 1080 24 T 1260 24 T 1440 24 V48 H0Z" fill="#f7c843"/></svg>
+</header>
+
+<main>
+<section class="destinations" id="caminhos" aria-labelledby="st">
+  <div class="inner">
+    <div class="heading">
+      <div><p class="eyebrow" data-i18n="eyebrow"></p><h2 id="st" data-i18n="secTitle"></h2></div>
+      <p class="sec-copy" data-i18n="secCopy"></p>
+    </div>
+    <ul class="cards">
+      <li><a class="card" data-key="pararchmetric" href="https://diegobonadiman.github.io/pararchmetricdata/" target="_blank" rel="noopener noreferrer" data-aria-pt="ParARCHmetric Data — abre em nova aba" data-aria-en="ParARCHmetric Data — opens in a new tab">
+        <div class="vis"><span class="num">01 / ARQ</span><span class="arrow" aria-hidden="true">↗</span><div class="art" aria-hidden="true"><span data-i18n="a1a"></span><span data-i18n="a1b"></span></div><img class="pv" alt="" loading="lazy"><span class="pvl" data-i18n="preview"></span></div>
+        <div class="body"><div class="meta"><span data-i18n="m1"></span><span>01</span></div><h3>ParARCHmetric<br>Data</h3><p class="cp" data-i18n="c1"></p><span class="link"><span data-i18n="l1"></span> ↗</span></div></a></li>
+      <li><a class="card" data-key="substack" href="https://insanidadeartificial.substack.com" target="_blank" rel="noopener noreferrer" data-aria-pt="Insanidade Artificial — abre em nova aba" data-aria-en="Insanidade Artificial — opens in a new tab">
+        <div class="vis v2"><span class="num">02 / TXT</span><span class="arrow" aria-hidden="true">↗</span><div class="art" aria-hidden="true"><span data-i18n="a2a"></span><span data-i18n="a2b"></span></div><img class="pv" alt="" loading="lazy"><span class="pvl" data-i18n="preview"></span></div>
+        <div class="body"><div class="meta"><span data-i18n="m2"></span><span>02</span></div><h3>Insanidade<br>Artificial</h3><p class="cp" data-i18n="c2"></p><span class="link"><span data-i18n="l2"></span> ↗</span></div></a></li>
+      <li><a class="card" data-key="behance" href="https://www.behance.net/diegoreverso" target="_blank" rel="noopener noreferrer" data-aria-pt="Ilustrações no Behance — abre em nova aba" data-aria-en="Illustrations on Behance — opens in a new tab">
+        <div class="vis v3"><span class="num">03 / IMG</span><span class="arrow" aria-hidden="true">↗</span><div class="art" aria-hidden="true"><span data-i18n="a3a"></span><span data-i18n="a3b"></span></div><img class="pv" alt="" loading="lazy"><span class="pvl" data-i18n="preview"></span></div>
+        <div class="body"><div class="meta"><span data-i18n="m3"></span><span>03</span></div><h3>Diego<br>Reverso</h3><p class="cp" data-i18n="c3"></p><span class="link"><span data-i18n="l3"></span> ↗</span></div></a></li>
+    </ul>
+    <p class="hint" data-i18n="hint"></p>
+  </div>
+</section>
+</main>
+
+<div class="end">
+  <svg class="wave2" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 Q 90 54 180 24 T 360 24 T 540 24 T 720 24 T 900 24 T 1080 24 T 1260 24 T 1440 24 V0 H0Z" fill="#f7c843"/></svg>
+  <section class="closing"><p data-i18n="closing"></p><div class="star" aria-hidden="true">✳</div></section>
+  <footer class="footer"><span>© 2026 Diego Bonadiman</span><span data-i18n="footer"></span><a href="#" data-i18n="back"></a></footer>
+</div>
+
+<script>
+(() => {
+  const I18N = {
+    pt: {
+      title:"Diego Bonadiman", skip:"Ir para os projetos", top:"Um universo, muitas ideias",
+      heroLabel:"Arquitetura, automação e BIM.", intro:"Textos e ilustrações sobre o que a máquina ainda não entendeu.",
+      explore:"Explore os caminhos", loc:"Brasil",
+      eyebrow:"Escolha seu caminho / 01—03", secTitle:"Onde me<br>encontrar<span class='dot'>.</span>",
+      secCopy:"Do desenho ao código, da ideia ao texto. Um espaço para tudo o que me move.",
+      a1a:"FORMA", a1b:"+ DADOS", a2a:"IDEIAS", a2b:"EM FLUXO", a3a:"TRAÇO", a3b:"IMAGINA",
+      preview:"Prévia do site",
+      m1:"Arquitetura e automação", c1:"Soluções BIM, scripts em Dynamo e Python e projetos de arquitetura.", l1:"Visitar site",
+      m2:"Textos no Substack", c2:"Ensaios sobre inteligência artificial, cultura e cotidiano.", l2:"Ler no Substack",
+      m3:"Ilustrações", c3:"Portfólio de ilustrações e trabalhos visuais.", l3:"Ver no Behance",
+      hint:"↖ Passe o cursor sobre os cards para espiar cada universo",
+      closing:"Ideias não precisam<br>caber em uma caixa<span>.</span>", footer:"Feito à mão por Diego Bonadiman.", back:"Voltar ao topo ↑"
+    },
+    en: {
+      title:"Diego Bonadiman", skip:"Skip to projects", top:"One universe, many ideas",
+      heroLabel:"Architecture, automation and BIM.", intro:"Texts and illustrations about what the machine hasn't understood yet.",
+      explore:"Explore the paths", loc:"Brazil",
+      eyebrow:"Choose your path / 01—03", secTitle:"Where to<br>find me<span class='dot'>.</span>",
+      secCopy:"From drawing to code, from idea to text. A space for everything that moves me.",
+      a1a:"FORM", a1b:"+ DATA", a2a:"IDEAS", a2b:"IN FLOW", a3a:"LINE", a3b:"IMAGINES",
+      preview:"Site preview",
+      m1:"Architecture and automation", c1:"BIM solutions, Dynamo and Python scripts, and architecture projects.", l1:"Visit site",
+      m2:"Writing on Substack", c2:"Essays on artificial intelligence, culture and everyday life.", l2:"Read on Substack",
+      m3:"Illustrations", c3:"A portfolio of illustrations and visual work.", l3:"View on Behance",
+      hint:"↖ Hover the cards to peek into each universe",
+      closing:"Ideas don't have to<br>fit in a box<span>.</span>", footer:"Handmade by Diego Bonadiman.", back:"Back to top ↑"
+    }
+  };
+  const $ = id => document.getElementById(id);
+  const buttons = document.querySelectorAll("[data-lang]");
+  function setLang(l) {
+    const d = I18N[l] || I18N.pt;
+    document.documentElement.lang = l === "en" ? "en" : "pt-BR";
+    document.querySelectorAll("[data-i18n]").forEach(el => { el.innerHTML = d[el.dataset.i18n]; });
+    document.querySelectorAll("[data-aria-pt]").forEach(el => el.setAttribute("aria-label", el.dataset["aria" + (l === "en" ? "En" : "Pt")]));
+    document.title = d.title;
+    buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+    try { localStorage.setItem("lang", l); } catch (e) {}
+  }
+  let saved = null; try { saved = localStorage.getItem("lang"); } catch (e) {}
+  setLang(saved || ((navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en"));
+  buttons.forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+
+  /* prévias: usa webp, depois jpg, depois o placeholder svg */
+  const pvs = [...document.querySelectorAll(".card")].map(c => ({ c, img: c.querySelector(".pv"), vis: c.querySelector(".vis") }));
+  function fit({ img, vis, c }) {
+    const over = Math.max(0, img.offsetHeight - vis.clientHeight);
+    c.style.setProperty("--scroll", `-${over}px`);
+    c.style.setProperty("--dur", Math.min(14, Math.max(4, over / 250)) + "s");
+  }
+  pvs.forEach(p => {
+    const ext = ["webp", "jpg", "svg"]; let i = 0;
+    const load = () => { p.img.src = `assets/previews/${p.c.dataset.key}.${ext[i]}`; };
+    p.img.onerror = () => { if (++i < ext.length) load(); };
+    p.img.onload = () => fit(p);
+    load();
+  });
+
+  /* header isométrico: tudo preso à grade (células de largura u e meia-altura yu) */
+  const hero = $("hero"), nav = $("nav"), hg = $("hg"), frame = $("frame"), iso = $("iso"), w1 = $("w1"), w2 = $("w2"), hb = $("hb");
+  const bf = frame.querySelector(".blk.f"), bR = frame.querySelector(".blk.r"), T30 = Math.tan(Math.PI / 6);
+  function layout() {
+    const pad = parseFloat(getComputedStyle(hero).paddingLeft), content = hero.clientWidth - 2 * pad;
+    let u = Math.min(46, Math.max(24, content / 12)), yu, F, c1, c2;
+    for (let i = 0; i < 5; i++) {
+      yu = u * T30; F = 2 * yu; iso.style.fontSize = F + "px";
+      c1 = Math.ceil((w1.offsetWidth + F * .05) / u); c2 = Math.ceil((w2.offsetWidth + F * .05) / u);
+      const need = (c1 + c2) * u; if (need <= content + .5) break; u *= content / need * .99;
+    }
+    hero.style.backgroundSize = `${2 * u}px ${2 * yu}px`;
+    hero.style.backgroundPosition = `${pad}px 0`;
+    nav.style.height = Math.ceil(48 / (2 * yu)) * 2 * yu + "px";
+    const bh = Math.ceil(50 / (2 * yu)) * 2 * yu;
+    const yd = Math.ceil((bh + (c2 - c1) * yu) / (2 * yu) - 1e-6) * 2 * yu;   // topo de DIEGO, sobre uma linha da grade
+    frame.style.width = (c1 + c2) * u + "px"; frame.style.height = yd + (c1 + 2) * yu + "px";
+    w1.style.left = "0px"; w1.style.top = yd + "px";
+    w2.style.left = c1 * u + "px"; w2.style.top = yd + c1 * yu + "px";
+    Object.assign(bf.style, { left: "0px", top: yd - bh + "px", width: c1 * u + "px", height: bh + "px" });
+    Object.assign(bR.style, { left: c1 * u + "px", top: yd + c1 * yu - bh + "px", width: c2 * u + "px", height: bh + "px" });
+    hb.classList.toggle("side", content - (c1 + c2) * u >= 330);
+    pvs.forEach(p => { if (p.img.complete && p.img.naturalHeight) fit(p); });
+  }
+  layout();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+  addEventListener("resize", layout);
+})();
+</script>
+</body>
+</html>
