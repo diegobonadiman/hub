@@ -62,15 +62,19 @@ h2 .dot{color:var(--white)}
 .cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:28px}
 .card{display:flex;flex-direction:column;height:100%;background:var(--cream);border:2px solid var(--ink);border-radius:18px;padding:14px 14px 22px;text-decoration:none;box-shadow:0 7px 0 var(--ink);transition:transform .15s,box-shadow .15s}
 .card:hover,.card:focus-visible{transform:translateY(4px);box-shadow:0 3px 0 var(--ink)}
-.vis{position:relative;height:230px;border-radius:12px;overflow:hidden;background:var(--pink);color:var(--ink)}
+.vis{position:relative;border-radius:12px;overflow:hidden;background:var(--pink);color:var(--ink)}
 .v2{background:var(--blue);color:var(--cream)}
 .v3{background:#f6c6ee}
 .num{position:absolute;left:14px;top:12px;font:700 11px var(--mono);letter-spacing:.08em;z-index:2}
 .arrow{position:absolute;right:12px;top:10px;width:32px;height:32px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:15px;z-index:2;background:var(--cream);color:var(--ink)}
-.art{position:absolute;left:22px;bottom:22px;font-weight:900;font-stretch:112%;font-size:clamp(28px,2.7vw,38px);line-height:1;letter-spacing:-.045em;transition:opacity .2s}
-.art span{display:block;white-space:nowrap;transform:skewY(-30deg);transform-origin:0 100%}
-.art span+span{margin-top:.12em}
+.vis{height:250px}
+.ill{position:absolute;left:0;right:0;top:38px;height:100px;display:flex;justify-content:center;transition:opacity .2s}
+.ill::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2.5px solid currentColor}
+.ill svg{position:relative;height:100px;width:auto}
+.art{position:absolute;left:16px;bottom:14px;width:calc(100% - 32px);height:auto;transition:opacity .2s}
+.art text{font:900 42px "Archivo",system-ui,sans-serif;font-stretch:112%;fill:currentColor}
 .pv{position:absolute;left:0;top:0;width:100%;height:auto;display:block;opacity:0;pointer-events:none;transition:opacity .2s}
+.pvf{position:absolute;left:0;top:0;width:1440px;height:2600px;border:0;background:#fff;opacity:0;pointer-events:none;transform-origin:0 0;transform:scale(var(--fs,.2));transition:opacity .2s}
 .pvl{position:absolute;left:12px;bottom:12px;z-index:2;font:700 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--cream);color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:3px 10px;opacity:0;transition:opacity .2s}
 .body{padding:16px 6px 0;display:flex;flex-direction:column;flex:1}
 .meta{display:flex;justify-content:space-between;font:700 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
@@ -89,11 +93,12 @@ h2 .dot{color:var(--white)}
 .footer{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;max-width:1100px;margin:0 auto;padding:18px 0 32px;border-top:2px solid var(--ink);font:400 11px var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .footer a{text-decoration:none;font-weight:700}
 
-@media (hover:hover) and (pointer:fine) and (min-width:900px){
+@media (any-hover:hover) and (min-width:900px){
   .hint{display:block}
-  .card:hover .art,.card:focus-visible .art,.card:hover .num,.card:focus-visible .num{opacity:0}
+  .card:hover .art,.card:focus-visible .art,.card:hover .ill,.card:focus-visible .ill,.card:hover .num,.card:focus-visible .num{opacity:0}
   .card:hover .pv,.card:focus-visible .pv{opacity:1;transform:translateY(var(--scroll,0px));transition:opacity .2s,transform var(--dur,6s) ease-in-out .35s}
   .card:hover .pvl,.card:focus-visible .pvl{opacity:1}
+  .card:hover .pvf.ok,.card:focus-visible .pvf.ok{opacity:1;transform:scale(var(--fs,.2)) translateY(var(--fscroll,0px));transition:opacity .2s,transform 14s ease-in-out .35s}
 }
 @media (max-width:700px){.tagline{display:none}.blk{font-size:10px;padding:0 8px}.card{box-shadow:0 5px 0 var(--ink)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -129,14 +134,14 @@ h2 .dot{color:var(--white)}
       <p class="sec-copy" data-i18n="secCopy"></p>
     </div>
     <ul class="cards">
-      <li><a class="card" data-key="pararchmetric" href="https://diegobonadiman.github.io/pararchmetricdata/" target="_blank" rel="noopener noreferrer" data-aria-pt="ParARCHmetric Data — abre em nova aba" data-aria-en="ParARCHmetric Data — opens in a new tab">
-        <div class="vis"><span class="num">01 / ARQ</span><span class="arrow" aria-hidden="true">↗</span><div class="art" aria-hidden="true"><span data-i18n="a1a"></span><span data-i18n="a1b"></span></div><img class="pv" alt="" loading="lazy"><span class="pvl" data-i18n="preview"></span></div>
+      <li><a class="card" data-key="pararchmetric" data-alias="architecture" href="https://diegobonadiman.github.io/pararchmetricdata/" target="_blank" rel="noopener noreferrer" data-aria-pt="ParARCHmetric Data — abre em nova aba" data-aria-en="ParARCHmetric Data — opens in a new tab">
+        <div class="vis"><span class="num">01 / ARQ</span><span class="arrow" aria-hidden="true">↗</span><div class="ill" aria-hidden="true"><svg viewBox="0 0 160 100" height="100" aria-hidden="true"><g stroke="#1b1b1b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><polygon points="26,29 62,50 62,90 26,69" fill="#f7c843"/><polygon points="62,50 98,29 98,69 62,90" fill="#ffffff"/><polygon points="62,8 98,29 62,50 26,29" fill="#fcf4dd"/><polygon points="96,53 118,66 118,88 96,75" fill="#2a3893"/><polygon points="118,66 140,53 140,75 118,88" fill="#ffffff"/><polygon points="118,40 140,53 118,66 96,53" fill="#fcf4dd"/></g></svg></div><svg class="art" viewBox="0 0 300 84" aria-hidden="true"><text x="2" y="36" textLength="296" lengthAdjust="spacingAndGlyphs" data-i18n="a1a"></text><text x="2" y="80" textLength="296" lengthAdjust="spacingAndGlyphs" data-i18n="a1b"></text></svg><img class="pv" alt="" decoding="async"><iframe class="pvf" data-src="https://diegobonadiman.github.io/pararchmetricdata/" title="" tabindex="-1" aria-hidden="true" scrolling="no" sandbox="allow-scripts allow-same-origin"></iframe><span class="pvl" data-i18n="preview"></span></div>
         <div class="body"><div class="meta"><span data-i18n="m1"></span><span>01</span></div><h3>ParARCHmetric<br>Data</h3><p class="cp" data-i18n="c1"></p><span class="link"><span data-i18n="l1"></span> ↗</span></div></a></li>
-      <li><a class="card" data-key="substack" href="https://insanidadeartificial.substack.com" target="_blank" rel="noopener noreferrer" data-aria-pt="Insanidade Artificial — abre em nova aba" data-aria-en="Insanidade Artificial — opens in a new tab">
-        <div class="vis v2"><span class="num">02 / TXT</span><span class="arrow" aria-hidden="true">↗</span><div class="art" aria-hidden="true"><span data-i18n="a2a"></span><span data-i18n="a2b"></span></div><img class="pv" alt="" loading="lazy"><span class="pvl" data-i18n="preview"></span></div>
+      <li><a class="card" data-key="substack" data-alias="writing" href="https://insanidadeartificial.substack.com" target="_blank" rel="noopener noreferrer" data-aria-pt="Insanidade Artificial — abre em nova aba" data-aria-en="Insanidade Artificial — opens in a new tab">
+        <div class="vis v2"><span class="num">02 / TXT</span><span class="arrow" aria-hidden="true">↗</span><div class="ill" aria-hidden="true"><svg viewBox="0 0 160 100" height="100" aria-hidden="true"><g stroke="#1b1b1b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><polygon points="40,67 80,90 80,97 40,74" fill="#fcf4dd"/><polygon points="80,90 120,67 120,74 80,97" fill="#ffffff"/><polygon points="80,44 120,67 80,90 40,67" fill="#f7c843"/><polygon points="40,51 80,74 80,81 40,58" fill="#f7c843"/><polygon points="80,74 120,51 120,58 80,81" fill="#ffffff"/><polygon points="80,28 120,51 80,74 40,51" fill="#fcf4dd"/><polygon points="40,35 80,58 80,65 40,42" fill="#f7c843"/><polygon points="80,58 120,35 120,42 80,65" fill="#ffffff"/><polygon points="80,12 120,35 80,58 40,35" fill="#fcf4dd"/><g transform="matrix(.866 .5 -.866 .5 80 12)" fill="none"><path d="M9 12H38M9 23H38M9 34H27" stroke-width="2.5"/></g></g></svg></div><svg class="art" viewBox="0 0 300 84" aria-hidden="true"><text x="2" y="74" textLength="296" lengthAdjust="spacingAndGlyphs" style="font-size:98px" data-i18n="a2a"></text></svg><img class="pv" alt="" decoding="async"><span class="pvl" data-i18n="preview"></span></div>
         <div class="body"><div class="meta"><span data-i18n="m2"></span><span>02</span></div><h3>Insanidade<br>Artificial</h3><p class="cp" data-i18n="c2"></p><span class="link"><span data-i18n="l2"></span> ↗</span></div></a></li>
-      <li><a class="card" data-key="behance" href="https://www.behance.net/diegoreverso" target="_blank" rel="noopener noreferrer" data-aria-pt="Ilustrações no Behance — abre em nova aba" data-aria-en="Illustrations on Behance — opens in a new tab">
-        <div class="vis v3"><span class="num">03 / IMG</span><span class="arrow" aria-hidden="true">↗</span><div class="art" aria-hidden="true"><span data-i18n="a3a"></span><span data-i18n="a3b"></span></div><img class="pv" alt="" loading="lazy"><span class="pvl" data-i18n="preview"></span></div>
+      <li><a class="card" data-key="behance" data-alias="illustration" href="https://www.behance.net/diegoreverso" target="_blank" rel="noopener noreferrer" data-aria-pt="Ilustrações no Behance — abre em nova aba" data-aria-en="Illustrations on Behance — opens in a new tab">
+        <div class="vis v3"><span class="num">03 / IMG</span><span class="arrow" aria-hidden="true">↗</span><div class="ill" aria-hidden="true"><svg viewBox="0 0 160 100" height="100" aria-hidden="true"><g stroke="#1b1b1b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><polygon points="28,56 80,86 80,95 28,65" fill="#f7c843"/><polygon points="80,86 132,56 132,65 80,95" fill="#ffffff"/><polygon points="80,26 132,56 80,86 28,56" fill="#fcf4dd"/><g transform="matrix(.866 .5 -.866 .5 80 26)"><polygon points="30.0,11.0 35.0,23.1 48.1,24.1 38.1,32.6 41.2,45.4 30.0,38.5 18.8,45.4 21.9,32.6 11.9,24.1 25.0,23.1" fill="#f7c843" stroke-width="2.5"/></g></g></svg></div><svg class="art" viewBox="0 0 300 84" aria-hidden="true"><text x="2" y="74" textLength="296" lengthAdjust="spacingAndGlyphs" style="font-size:98px" data-i18n="a3a"></text></svg><img class="pv" alt="" decoding="async"><span class="pvl" data-i18n="preview"></span></div>
         <div class="body"><div class="meta"><span data-i18n="m3"></span><span>03</span></div><h3>Diego<br>Reverso</h3><p class="cp" data-i18n="c3"></p><span class="link"><span data-i18n="l3"></span> ↗</span></div></a></li>
     </ul>
     <p class="hint" data-i18n="hint"></p>
@@ -159,10 +164,10 @@ h2 .dot{color:var(--white)}
       explore:"Explore os caminhos", loc:"Brasil",
       eyebrow:"Escolha seu caminho / 01—03", secTitle:"Onde me<br>encontrar<span class='dot'>.</span>",
       secCopy:"Do desenho ao código, da ideia ao texto. Um espaço para tudo o que me move.",
-      a1a:"FORMA", a1b:"+ DADOS", a2a:"IDEIAS", a2b:"EM FLUXO", a3a:"TRAÇO", a3b:"IMAGINA",
+      a1a:"ARQ", a1b:"+ DADOS", a2a:"TEXTOS", a3a:"IMAGEM",
       preview:"Prévia do site",
       m1:"Arquitetura e automação", c1:"Soluções BIM, scripts em Dynamo e Python e projetos de arquitetura.", l1:"Visitar site",
-      m2:"Textos no Substack", c2:"Ensaios sobre inteligência artificial, cultura e cotidiano.", l2:"Ler no Substack",
+      m2:"Textos no Substack", c2:"Ensaios sobre arte, tecnologia e cultura.", l2:"Ler no Substack",
       m3:"Ilustrações", c3:"Portfólio de ilustrações e trabalhos visuais.", l3:"Ver no Behance",
       hint:"↖ Passe o cursor sobre os cards para espiar cada universo",
       closing:"Ideias não precisam<br>caber em uma caixa<span>.</span>", footer:"Feito à mão por Diego Bonadiman.", back:"Voltar ao topo ↑"
@@ -173,10 +178,10 @@ h2 .dot{color:var(--white)}
       explore:"Explore the paths", loc:"Brazil",
       eyebrow:"Choose your path / 01—03", secTitle:"Where to<br>find me<span class='dot'>.</span>",
       secCopy:"From drawing to code, from idea to text. A space for everything that moves me.",
-      a1a:"FORM", a1b:"+ DATA", a2a:"IDEAS", a2b:"IN FLOW", a3a:"LINE", a3b:"IMAGINES",
+      a1a:"ARCH", a1b:"+ DATA", a2a:"TEXTS", a3a:"IMAGE",
       preview:"Site preview",
       m1:"Architecture and automation", c1:"BIM solutions, Dynamo and Python scripts, and architecture projects.", l1:"Visit site",
-      m2:"Writing on Substack", c2:"Essays on artificial intelligence, culture and everyday life.", l2:"Read on Substack",
+      m2:"Writing on Substack", c2:"Essays on art, technology and culture.", l2:"Read on Substack",
       m3:"Illustrations", c3:"A portfolio of illustrations and visual work.", l3:"View on Behance",
       hint:"↖ Hover the cards to peek into each universe",
       closing:"Ideas don't have to<br>fit in a box<span>.</span>", footer:"Handmade by Diego Bonadiman.", back:"Back to top ↑"
@@ -198,18 +203,35 @@ h2 .dot{color:var(--white)}
   buttons.forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
 
   /* prévias: usa webp, depois jpg, depois o placeholder svg */
-  const pvs = [...document.querySelectorAll(".card")].map(c => ({ c, img: c.querySelector(".pv"), vis: c.querySelector(".vis") }));
-  function fit({ img, vis, c }) {
-    const over = Math.max(0, img.offsetHeight - vis.clientHeight);
-    c.style.setProperty("--scroll", `-${over}px`);
-    c.style.setProperty("--dur", Math.min(14, Math.max(4, over / 250)) + "s");
+  const pvs = [...document.querySelectorAll(".card")].map(c => ({ c, img: c.querySelector("img.pv"), frame: c.querySelector("iframe.pvf"), vis: c.querySelector(".vis") }));
+  const FH = 2600, FW = 1440;
+  function fit(p) {
+    const vh = p.vis.clientHeight, vw = p.vis.clientWidth;
+    if (p.img && p.img.naturalHeight) {
+      const over = Math.max(0, p.img.offsetHeight - vh);
+      p.c.style.setProperty("--scroll", `-${over}px`);
+      p.c.style.setProperty("--dur", Math.min(14, Math.max(4, over / 250)) + "s");
+    }
+    if (p.frame && vw) {
+      const s = vw / FW;
+      p.c.style.setProperty("--fs", s);
+      p.c.style.setProperty("--fscroll", `-${Math.max(0, FH - vh / s)}px`);
+    }
   }
   pvs.forEach(p => {
-    const ext = ["webp", "jpg", "svg"]; let i = 0;
-    const load = () => { p.img.src = `assets/previews/${p.c.dataset.key}.${ext[i]}`; };
-    p.img.onerror = () => { if (++i < ext.length) load(); };
+    const key = p.c.dataset.key, alias = p.c.dataset.alias;
+    // tenta vários nomes (GitHub diferencia maiúsculas de minúsculas) e cai no placeholder svg
+    const cand = [`assets/previews/${key}.webp`, `assets/previews/${key}.jpg`, `assets/previews/${key}.jpeg`, `assets/previews/${key}.png`,
+                  `assets/${alias}.webp`, `assets/${alias}.jpg`, `assets/${alias}.png`, `assets/previews/${key}.svg`];
+    let i = 0; const load = () => { p.img.src = cand[i]; };
+    p.img.onerror = () => { if (++i < cand.length) load(); };
     p.img.onload = () => fit(p);
     load();
+    if (p.frame) {
+      const go = () => { if (!p.frame.getAttribute("src")) { p.frame.addEventListener("load", () => p.frame.classList.add("ok"), { once: true }); p.frame.src = p.frame.dataset.src; } };
+      p.c.addEventListener("mouseenter", go); p.c.addEventListener("focus", go);
+    }
+    fit(p);
   });
 
   /* header isométrico: tudo preso à grade (células de largura u e meia-altura yu) */
@@ -234,7 +256,7 @@ h2 .dot{color:var(--white)}
     Object.assign(bf.style, { left: "0px", top: yd - bh + "px", width: c1 * u + "px", height: bh + "px" });
     Object.assign(bR.style, { left: c1 * u + "px", top: yd + c1 * yu - bh + "px", width: c2 * u + "px", height: bh + "px" });
     hb.classList.toggle("side", content - (c1 + c2) * u >= 330);
-    pvs.forEach(p => { if (p.img.complete && p.img.naturalHeight) fit(p); });
+    pvs.forEach(fit);
   }
   layout();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);

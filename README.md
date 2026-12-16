@@ -22,3 +22,10 @@ No desktop, ao passar o mouse num card, a prévia do site aparece dentro do pain
 
 ## Editar
 Tudo fica em `index.html`: links e estrutura dos cards no HTML, cores nas variáveis `:root` do bloco `<style>`, textos PT/EN e URLs exibidas no objeto `I18N`/`SITES` do bloco `<script>`.
+
+## Se a prévia não aparecer no GitHub Pages
+- Suba também a pasta `assets/` inteira (incluindo `assets/previews/`) e o arquivo `.nojekyll`.
+- No GitHub os nomes de arquivo diferenciam maiúsculas de minúsculas: use `pararchmetric`, `substack` e `behance` em minúsculas (`.webp`, `.jpg` ou `.png`). A página também aceita `assets/architecture.*`, `assets/writing.*` e `assets/illustration.*`.
+- O card do ParARCHmetric Data mostra o site ao vivo (iframe do `github.io`) e usa a imagem só como reserva. Substack e Behance bloqueiam iframes, por isso dependem das imagens.
+- Depois de subir, faça um recarregamento forçado (Ctrl+Shift+R) para limpar o cache.
+- A prévia só aparece em telas com mouse e largura de 900 px ou mais.
